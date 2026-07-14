@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Month 1 Outbound — Demo Summaries & Lead Cross-Section</title>
+<style>
+  :root{
+    --bg:#EEF2F0; --surface:#FFFFFF; --surface-2:#F6F8F7;
+    --ink:#0E1F19; --ink-2:#33463E; --muted:#5F726A; --faint:#8A9A92;
+    --line:#DCE4E0; --line-2:#E9EEEC;
+    --accent:#0F7A5A; --accent-ink:#0B5A42; --accent-wash:#E4F1EB;
+    --paid:#12764A; --paid-wash:#E0F0E8;
+    --demo:#245BD6; --demo-wash:#E4EAFB;
+    --warn:#A65A11; --warn-wash:#F6EBDD;
+    --exist:#6A7A72; --exist-wash:#ECEFED;
+    --shadow:0 1px 2px rgba(14,31,25,.05),0 8px 24px rgba(14,31,25,.05);
+    --maxw:1080px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0A130F; --surface:#101B16; --surface-2:#14211B;
+      --ink:#E7EFEA; --ink-2:#B4C4BC; --muted:#8CA095; --faint:#5F7267;
+      --line:#22332B; --line-2:#1B2922;
+      --accent:#42D6A0; --accent-ink:#7FE7C1; --accent-wash:#12271F;
+      --paid:#4FD08C; --paid-wash:#12271C;
+      --demo:#7AA0FF; --demo-wash:#152238;
+      --warn:#E1A45C; --warn-wash:#2A2015;
+      --exist:#8CA095; --exist-wash:#1A241F;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.28);
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#EEF2F0; --surface:#FFFFFF; --surface-2:#F6F8F7; --ink:#0E1F19; --ink-2:#33463E;
+    --muted:#5F726A; --faint:#8A9A92; --line:#DCE4E0; --line-2:#E9EEEC;
+    --accent:#0F7A5A; --accent-ink:#0B5A42; --accent-wash:#E4F1EB;
+    --paid:#12764A; --paid-wash:#E0F0E8; --demo:#245BD6; --demo-wash:#E4EAFB;
+    --warn:#A65A11; --warn-wash:#F6EBDD; --exist:#6A7A72; --exist-wash:#ECEFED;
+    --shadow:0 1px 2px rgba(14,31,25,.05),0 8px 24px rgba(14,31,25,.05);
+  }
+  :root[data-theme="dark"]{
+    --bg:#0A130F; --surface:#101B16; --surface-2:#14211B; --ink:#E7EFEA; --ink-2:#B4C4BC;
+    --muted:#8CA095; --faint:#5F7267; --line:#22332B; --line-2:#1B2922;
+    --accent:#42D6A0; --accent-ink:#7FE7C1; --accent-wash:#12271F;
+    --paid:#4FD08C; --paid-wash:#12271C; --demo:#7AA0FF; --demo-wash:#152238;
+    --warn:#E1A45C; --warn-wash:#2A2015; --exist:#8CA095; --exist-wash:#1A241F;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;letter-spacing:-.003em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+  .num{font-variant-numeric:tabular-nums}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  a{color:var(--accent-ink);text-decoration:none;border-bottom:1px solid var(--line)}
+  h1,h2,h3{text-wrap:balance;margin:0}
+
+  /* header */
+  header{padding:56px 0 34px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:12.5px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+  h1{font-size:clamp(28px,4.4vw,44px);line-height:1.04;font-weight:760;letter-spacing:-.022em;margin:14px 0 0}
+  .sub{margin:14px 0 0;color:var(--muted);font-size:16.5px;max-width:60ch}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:20px;align-items:center}
+  .verdict{display:inline-flex;align-items:center;gap:9px;background:var(--paid-wash);color:var(--paid);
+    border:1px solid color-mix(in srgb,var(--paid) 26%,transparent);border-radius:999px;
+    padding:7px 15px;font-weight:640;font-size:14px;letter-spacing:-.01em}
+  .verdict .dot{width:8px;height:8px;border-radius:50%;background:var(--paid)}
+  .meta{color:var(--faint);font-size:13px}
+
+  section{padding:44px 0}
+  section+section{border-top:1px solid var(--line-2)}
+  .kicker{font-size:12.5px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+  h2{font-size:clamp(21px,2.6vw,27px);font-weight:730;letter-spacing:-.02em;margin:9px 0 4px}
+  .lead{color:var(--muted);max-width:66ch;margin:8px 0 0}
+
+  /* funnel */
+  .funnel{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:26px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:16px 15px;
+    box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .stat .v{font-size:26px;font-weight:750;letter-spacing:-.03em;line-height:1}
+  .stat .l{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);margin-top:9px}
+  .stat .n{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .stat.hero .v{color:var(--accent)}
+  .stat .rail{position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.55}
+  .stat.paid .rail{background:var(--paid)}
+
+  .callout{margin-top:26px;background:var(--accent-wash);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);
+    border-radius:14px;padding:20px 22px}
+  .callout p{margin:0;color:var(--ink)}
+  .callout strong{color:var(--accent-ink)}
+
+  /* legend */
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .pill{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:620;
+    padding:5px 11px;border-radius:999px;border:1px solid transparent;letter-spacing:-.01em}
+  .pill .d{width:7px;height:7px;border-radius:50%}
+  .pill.held{background:var(--demo-wash);color:var(--demo);border-color:color-mix(in srgb,var(--demo) 22%,transparent)}
+  .pill.held .d{background:var(--demo)}
+  .pill.lang{background:var(--warn-wash);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 24%,transparent)}
+  .pill.lang .d{background:var(--warn)}
+  .pill.noshow{background:var(--exist-wash);color:var(--exist);border-color:color-mix(in srgb,var(--exist) 26%,transparent)}
+  .pill.noshow .d{background:var(--exist)}
+  .pill.paid{background:var(--paid-wash);color:var(--paid);border-color:color-mix(in srgb,var(--paid) 26%,transparent)}
+  .pill.paid .d{background:var(--paid)}
+
+  /* demo cards */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 19px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:9px}
+  .card.span{grid-column:1/-1}
+  .card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .card h3{font-size:17px;font-weight:700;letter-spacing:-.015em}
+  .card .org{font-size:13px;color:var(--muted);margin-top:3px}
+  .card .org .mono{color:var(--ink-2)}
+  .tag{flex:none;font-size:11px;font-weight:640;padding:4px 9px;border-radius:7px;letter-spacing:.01em;white-space:nowrap}
+  .tag.held{background:var(--demo-wash);color:var(--demo)}
+  .tag.lang{background:var(--warn-wash);color:var(--warn)}
+  .tag.noshow{background:var(--exist-wash);color:var(--exist)}
+  .tag.paid{background:var(--paid-wash);color:var(--paid)}
+  .tag.up{background:var(--accent-wash);color:var(--accent-ink)}
+  .seg{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);font-weight:560}
+  .seg b{font-weight:670;color:var(--accent-ink)}
+  .card p{margin:2px 0 0;font-size:14px;color:var(--ink-2);line-height:1.5}
+  .card .facts{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+
+  /* table + distributions */
+  .grid2{display:grid;grid-template-columns:1fr;gap:26px;margin-top:24px}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);background:var(--surface)}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:13.5px}
+  thead th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);
+    font-weight:640;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--surface-2);position:sticky;top:0}
+  th.r,td.r{text-align:right}
+  tbody td{padding:11px 14px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover td{background:var(--surface-2)}
+  td .co{font-weight:600;color:var(--ink)}
+  td .dm{font-size:11.5px;color:var(--faint)}
+  .st{font-size:11px;font-weight:640;padding:3px 8px;border-radius:6px;white-space:nowrap}
+  .st.paid{background:var(--paid-wash);color:var(--paid)}
+  .st.demo{background:var(--demo-wash);color:var(--demo)}
+  .st.reg{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+  .st.exist{background:var(--exist-wash);color:var(--exist)}
+
+  .dists{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
+  .dist h4{margin:0 0 12px;font-size:12.5px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
+  .bar{display:grid;grid-template-columns:96px 1fr 30px;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}
+  .bar .lab{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .track{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden;border:1px solid var(--line-2)}
+  .bar .fill{height:100%;background:var(--accent);border-radius:99px}
+  .bar .c{text-align:right;color:var(--muted);font-weight:600}
+
+  .takeaways{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .tk{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:17px 18px;box-shadow:var(--shadow)}
+  .tk h4{margin:0 0 6px;font-size:14.5px;font-weight:700;color:var(--ink)}
+  .tk p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+  .tk .n{display:inline-block;font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.08em;margin-bottom:8px}
+
+  footer{padding:30px 0 60px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px}
+  footer p{margin:4px 0}
+  .priv{color:var(--warn)}
+
+  @media (max-width:820px){
+    .funnel{grid-template-columns:repeat(3,1fr)}
+    .cards{grid-template-columns:1fr}
+    .dists{grid-template-columns:1fr}
+    .takeaways{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){ .funnel{grid-template-columns:repeat(2,1fr)} }
+  @media (prefers-reduced-motion:no-preference){
+    .stat,.card,.tk{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+    @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">TimelinesAI × Alin Agency · Outbound Month 1</div>
+    <h1>Demo summaries &amp; the lead cross-section</h1>
+    <p class="sub">Every demo Dmitri's campaigns booked, and every company they got registering — pulled from the call recordings and enriched by size, industry and region, tagged to the campaign each came from.</p>
+    <div class="meta-row">
+      <span class="verdict"><span class="dot"></span> Good leads — confirmed with Cyril, Jul 9</span>
+      <span class="meta">Window: Jun 15 – Jul 8, 2026 · Sources: Fellow AI notes · SmartLead/HeyReach attribution · Apollo enrichment</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">The month in one line</div>
+    <h2>94k touches → 12 demos → 3 paying customers</h2>
+    <p class="lead">The language campaigns (Portuguese &amp; Spanish) carried it — Portuguese alone drove ~30 of the positive replies. Where the funnel leaks is on our side (demo show-rate, PT/ES call coverage, Close logging), not on lead quality.</p>
+    <div class="funnel">
+      <div class="stat hero"><span class="rail"></span><div class="v num">94,471</div><div class="l">Touches</div><div class="n">89,890 email · 4,581 LinkedIn</div></div>
+      <div class="stat"><span class="rail"></span><div class="v num">735</div><div class="l">Replies</div><div class="n">654 SL · 81 HR</div></div>
+      <div class="stat"><span class="rail"></span><div class="v num">66</div><div class="l">Positive</div><div class="n">49 SL · 17 HR</div></div>
+      <div class="stat"><span class="rail"></span><div class="v num">28</div><div class="l">Companies</div><div class="n">52 users registered</div></div>
+      <div class="stat"><span class="rail"></span><div class="v num">12</div><div class="l">Demos booked</div><div class="n">10 SL · 2 HR</div></div>
+      <div class="stat paid"><span class="rail"></span><div class="v num">3</div><div class="l">Paying</div><div class="n">17 seats · ~$425/mo</div></div>
+    </div>
+    <div class="callout">
+      <p><strong>What the demos actually show:</strong> the leads who show up are real teams — 10-to-40-person sales orgs running client conversations on personal WhatsApp, asking about HubSpot/Pipedrive sync, permissions and pricing. That's a buyer with a live problem, not a tire-kicker. Two things dragged the numbers down and both are fixable on our side: a chunk of booked calls were <b>no-shows</b>, and two PT/ES leads couldn't be served in English on the call.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Part 1 · Demo calls</div>
+    <h2>The 12 booked demos, by outcome</h2>
+    <p class="lead">Summaries are the AI notes from each recording. Segment = the campaign the lead came from.</p>
+    <div class="legend">
+      <span class="pill held"><span class="d"></span>Substantive demo held · 5</span>
+      <span class="pill lang"><span class="d"></span>Cut short — language · 2</span>
+      <span class="pill noshow"><span class="d"></span>Booked, no-show · 4</span>
+      <span class="pill paid"><span class="d"></span>Upcoming / no rec · 2</span>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="top"><div><h3>Adam Debski</h3><div class="org">Fiduciam · <span class="mono">fiduciam.co.uk</span></div></div><span class="tag held">Held · 27m</span></div>
+        <div class="facts"><span>74 emp</span><span>Financial services</span><span>UK</span><span class="seg"><b>C2 UK-IE RE</b></span></div>
+        <p>40-person team across 5 departments, on personal WhatsApp, moving to business numbers. Walked the HubSpot sync + workflow automation; quoted <b>$17/seat (~$700/mo)</b>. Adam trials on his own number, then takes company rollout to management. Extended trial offered.</p>
+      </div>
+      <div class="card">
+        <div class="top"><div><h3>Daniela Ríos</h3><div class="org">Keirón · <span class="mono">keiron.cl</span></div></div><span class="tag held">Held · 19m</span></div>
+        <div class="facts"><span>58 emp</span><span>IT services</span><span>Chile</span><span class="seg"><b>C4 LatAm (ES)</b></span></div>
+        <p>Healthcare SaaS, 10–11 reps across Chile/Colombia/Peru/Mexico on personal WhatsApp, wants HubSpot activity tracking. Covered personal-number handling; <b>$20/user (~$220)</b>. Checking with team + security before a free trial.</p>
+      </div>
+      <div class="card">
+        <div class="top"><div><h3>Muhammad Ismail</h3><div class="org">Deyaar Development · <span class="mono">alanhoward.co.uk</span></div></div><span class="tag held">Held · 29m</span></div>
+        <div class="facts"><span>320 emp</span><span>Real estate</span><span>UAE</span><span class="seg"><b>HR · UAE Real Estate</b></span></div>
+        <p>Already on a mid-tier plan; hit an autoresponder bug. Wants auto-acknowledge on a coexistence number wired to HubSpot + TimelinesAI. Covered consent-message workflows; routed to tech support. Largest company in the batch.</p>
+      </div>
+      <div class="card">
+        <div class="top"><div><h3>Matthew White</h3><div class="org">Bally's Quad Cities · <span class="mono">bearfootsoul.com</span></div></div><span class="tag held">Held · 24m</span></div>
+        <div class="facts"><span>iGaming / events</span><span class="seg"><b>HR · C5b iGaming</b></span></div>
+        <p>4-person team, one shared number; wants to automate booking follow-ups, thank-yous, review requests off Pipedrive events. Recommended starting on the regular WhatsApp Business number on the CRM-integration tier. Two open tech questions.</p>
+      </div>
+      <div class="card span">
+        <div class="top"><div><h3>Katie Townsend</h3><div class="org">Berkshire Rooms / Sparecrib · <span class="mono">sparecrib.com</span></div></div><span class="tag held">Held · 28m</span></div>
+        <div class="facts"><span>11 emp</span><span>Hospitality</span><span>UK</span><span class="seg"><b>HR · WhatsApp CRM Sync (Apr)</b></span></div>
+        <p>~13 reps on personal WhatsApp on company numbers. Demo (Milly + Katie) covered HubSpot linking, agent/admin permissions and director privacy (admins without connecting personal numbers). <b>$20/user (~$300/mo for 15)</b>. Decided to set directors up as admins without connecting numbers.</p>
+      </div>
+
+      <div class="card">
+        <div class="top"><div><h3>Eliane Mansano</h3><div class="org">Trainingym · <span class="mono">trainingym.com</span></div></div><span class="tag lang">Language</span></div>
+        <div class="facts"><span>62 emp</span><span>SaaS</span><span>Spain</span><span class="seg"><b>R1 Spain (ES)</b></span></div>
+        <p>Speaks Portuguese/Spanish only; Cyril English only — call couldn't proceed. Cyril to connect a PT/ES-speaking colleague to redo it.</p>
+      </div>
+      <div class="card">
+        <div class="top"><div><h3>Adriana Mariano</h3><div class="org">Nomus · <span class="mono">nomus.com.br</span></div></div><span class="tag lang">Language</span></div>
+        <div class="facts"><span>120 emp</span><span>IT / ERP</span><span>Brazil</span><span class="seg"><b>C3 Brazil (PT)</b></span></div>
+        <p>ERP company, support team wants WhatsApp visibility. Expected a Portuguese presentation → same barrier; agreed to reschedule in PT. <span class="dm">(Only a Jun 9 recording exists; the Jun 24 call wasn't captured.)</span></p>
+      </div>
+
+      <div class="card">
+        <div class="top"><div><h3>Edward</h3><div class="org">Savoir Properties · <span class="mono">savoirproperties.com</span></div></div><span class="tag paid">No-show → PAID</span></div>
+        <div class="facts"><span>36 emp</span><span>Real estate</span><span>UAE</span><span class="seg"><b>C1 Gulf RE</b></span></div>
+        <p>No-showed the call — but <b>8 users self-registered and the company paid Jul 6 (8 seats)</b>. A good lead converting with zero hand-holding: the strongest signal in the whole batch.</p>
+      </div>
+      <div class="card">
+        <div class="top"><div><h3>Rodrigo Trunquim</h3><div class="org">Mêntore Bank · <span class="mono">mentorebank.com.br</span></div></div><span class="tag noshow">No-show</span></div>
+        <div class="facts"><span>230 emp</span><span>Banking</span><span>Brazil</span><span class="seg"><b>C3 Brazil (PT)</b></span></div>
+        <p>Lead Gabriel Giannoni forwarded internally to the head of product (buying signal) — but the booked call was a no-show.</p>
+      </div>
+      <div class="card">
+        <div class="top"><div><h3>Isis Gonçalves</h3><div class="org">Voxus · <span class="mono">voxus.com.br</span></div></div><span class="tag noshow">No-show</span></div>
+        <div class="facts"><span>35 emp</span><span>IT services</span><span>Brazil</span><span class="seg"><b>C3 Brazil (PT)</b></span></div>
+        <p>Booked, no-show (recording &lt;5 min, no counterpart audio).</p>
+      </div>
+      <div class="card">
+        <div class="top"><div><h3>Caio Tavares</h3><div class="org">AG Moonflag · <span class="mono">agmoonflag.com.br</span></div></div><span class="tag noshow">No-show</span></div>
+        <div class="facts"><span>55 emp</span><span>Marketing</span><span>Brazil</span><span class="seg"><b>C3 Brazil · dual-touch HR</b></span></div>
+        <p>Booked, no-show. Company was touched on both SmartLead and LinkedIn.</p>
+      </div>
+
+      <div class="card">
+        <div class="top"><div><h3>Felipe Galofaro</h3><div class="org">Elytron Security · <span class="mono">elytronsecurity.com</span></div></div><span class="tag up">Upcoming Jul 15</span></div>
+        <div class="facts"><span>30 emp</span><span>Cybersecurity</span><span>Brazil</span><span class="seg"><b>C3 Brazil (PT)</b></span></div>
+        <p>Demo scheduled Jul 15; company also self-registered.</p>
+      </div>
+      <div class="card">
+        <div class="top"><div><h3>Marcos Santos</h3><div class="org">Vinho Tinta · <span class="mono">vinhotinta.com</span></div></div><span class="tag noshow">No rec</span></div>
+        <div class="facts"><span>24 emp</span><span>Events</span><span>Brazil</span><span class="seg"><b>C3 Brazil · exact lead</b></span></div>
+        <p>Booked Jun 19 (exact lead match); no Fellow recording found — no-show or held off-platform.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Part 2 · Who's registering</div>
+    <h2>The cross-section, double-enriched</h2>
+    <p class="lead">All 30 attributed companies enriched via Apollo for size, industry and country. Sorted paying → demo → trial → pre-existing. This is the answer to "what kind of leads am I bringing" — and what to scrape more of.</p>
+
+    <div class="grid2">
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Company</th><th class="r">Emp.</th><th>Industry</th><th>Country</th><th>Segment</th><th>Status</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="dists">
+        <div class="dist"><h4>By size (new co.)</h4><div id="d-size"></div></div>
+        <div class="dist"><h4>By industry</h4><div id="d-ind"></div></div>
+        <div class="dist"><h4>By country</h4><div id="d-ctry"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">What it means for the scrape</div>
+    <h2>Where to point Month 2</h2>
+    <div class="takeaways">
+      <div class="tk"><span class="n">SIGNAL</span><h4>Language &gt; everything</h4><p>Portuguese + Spanish carried the month (30 of ~66 positives from Portuguese alone). Keep leaning in: Portugal, more Spanish-speaking LATAM, and the Turkey test.</p></div>
+      <div class="tk"><span class="n">SIGNAL</span><h4>Real-estate &amp; IT convert</h4><p>All 3 paid accounts are real-estate–adjacent, 36–50 emp. Real estate, IT/SaaS, fintech, legal and clinics are the industries actually registering — the ICP niches are working.</p></div>
+      <div class="tk"><span class="n">CAUTION</span><h4>They skew small</h4><p>Median lands 21–50 emp. Fine for volume, but seats come from bigger teams. Worth a size-band test pulling 50–200 to see if seat counts rise.</p></div>
+      <div class="tk"><span class="n">OUR FIX</span><h4>Show-rate, not lead-rate</h4><p>~4 of 9 SmartLead demos no-showed and 2 PT/ES calls stalled on language. Faster replies + PT/ES call coverage would lift conversion without touching the leads.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Sources:</strong> Fellow API (recording AI notes, Jun 15 – Jul 8) · SmartLead + HeyReach attribution thread (#viktor-outbound, Jul 7–8) · Apollo organization enrichment · Fellow review call "TimelinesAI outbound review after first month" (Jul 8).</p>
+    <p>Attribution: 3 exact lead-email matches; the rest are corporate-domain matches (a colleague of the contacted lead registered) — itself an internal-forwarding buying signal. Generic domains excluded.</p>
+    <p class="priv">Confidential — internal outbound performance data (customer names, seats, MRR). Shared by direct link only; please don’t redistribute or index.</p>
+  </div>
+</footer>
+
+<script>
+  const COMPANIES=[
+    {co:"One Eden",dm:"oneeden.es",emp:50,ind:"Real estate",ctry:"Spain",seg:"SL · R1 Spain",st:"PAID",stc:"paid",note:"4 seats · Jul 3 · no demo"},
+    {co:"Influencity",dm:"influencity.com",emp:44,ind:"Marketing",ctry:"Spain",seg:"SL · R1 Spain",st:"PAID",stc:"paid",note:"4→5 seats · Jun 30 · no demo"},
+    {co:"Savoir Privé Properties",dm:"savoirproperties.com",emp:36,ind:"Real estate",ctry:"UAE",seg:"SL · C1 Gulf RE",st:"PAID",stc:"paid",note:"8 seats · Jul 6 · demo no-show"},
+    {co:"Alan Howard / Deyaar",dm:"alanhoward.co.uk",emp:320,ind:"Real estate",ctry:"UK",seg:"HR · UAE RE",st:"DEMO",stc:"demo",note:"held 29m"},
+    {co:"Mêntore Bank",dm:"mentorebank.com.br",emp:230,ind:"Banking",ctry:"Brazil",seg:"SL · C3 Brazil",st:"DEMO",stc:"demo",note:"no-show"},
+    {co:"Nomus",dm:"nomus.com.br",emp:120,ind:"IT services",ctry:"Brazil",seg:"SL · C3 Brazil",st:"DEMO",stc:"demo",note:"language"},
+    {co:"Fiduciam",dm:"fiduciam.co.uk",emp:74,ind:"Financial services",ctry:"UK",seg:"SL · C2 UK-IE",st:"DEMO",stc:"demo",note:"held 27m"},
+    {co:"Trainingym",dm:"trainingym.com",emp:62,ind:"SaaS",ctry:"Spain",seg:"SL · R1 Spain",st:"DEMO",stc:"demo",note:"language"},
+    {co:"Keirón",dm:"keiron.cl",emp:58,ind:"IT services",ctry:"Chile",seg:"SL · C4 LatAm",st:"DEMO",stc:"demo",note:"held 19m"},
+    {co:"Agência Moonflag",dm:"agmoonflag.com.br",emp:55,ind:"Marketing",ctry:"Brazil",seg:"SL · C3 Brazil",st:"DEMO",stc:"demo",note:"no-show"},
+    {co:"Voxus",dm:"voxus.com.br",emp:35,ind:"IT services",ctry:"Brazil",seg:"SL · C3 Brazil",st:"DEMO",stc:"demo",note:"no-show"},
+    {co:"Elytron Cybersecurity",dm:"elytronsecurity.com",emp:30,ind:"Cybersecurity",ctry:"Brazil",seg:"SL · C3 Brazil",st:"DEMO",stc:"demo",note:"upcoming Jul 15"},
+    {co:"Vinho Tinta",dm:"vinhotinta.com",emp:24,ind:"Events",ctry:"Brazil",seg:"SL · C3 Brazil",st:"DEMO",stc:"demo",note:"no rec"},
+    {co:"Sparecrib / Berkshire",dm:"sparecrib.com",emp:11,ind:"Hospitality",ctry:"UK",seg:"HR · CRM Sync",st:"DEMO",stc:"demo",note:"held 28m"},
+    {co:"Bally's Quad Cities",dm:"bearfootsoul.com",emp:null,ind:"iGaming",ctry:"—",seg:"HR · C5b iGaming",st:"DEMO",stc:"demo",note:"held 24m"},
+    {co:"ELE Interior Design",dm:"eleinterior.com",emp:76,ind:"Design",ctry:"UAE",seg:"SL · C1 Gulf RE",st:"TRIAL",stc:"reg",note:""},
+    {co:"REMAX UNO Argentina",dm:"remax.com.ar",emp:73,ind:"Real estate",ctry:"Argentina",seg:"SL · C4 LatAm",st:"TRIAL",stc:"reg",note:""},
+    {co:"ImpulsoGov",dm:"impulsogov.org",emp:65,ind:"Nonprofit",ctry:"Brazil",seg:"SL · C3 Brazil",st:"TRIAL",stc:"reg",note:""},
+    {co:"EADSKILL",dm:"eadskill.com.br",emp:49,ind:"E-learning",ctry:"Brazil",seg:"SL · C3 Brazil",st:"TRIAL",stc:"reg",note:"exact lead"},
+    {co:"Total Abogados",dm:"totalabogados.cl",emp:38,ind:"Legal",ctry:"Chile",seg:"SL · C4 LatAm",st:"TRIAL",stc:"reg",note:""},
+    {co:"SAME",dm:"same.com.mx",emp:34,ind:"IT services",ctry:"Mexico",seg:"SL · C4 LatAm",st:"TRIAL",stc:"reg",note:"2 users"},
+    {co:"RICSA",dm:"ricsa.com.ar",emp:31,ind:"Financial services",ctry:"Argentina",seg:"SL · C4 LatAm",st:"TRIAL",stc:"reg",note:""},
+    {co:"Cotown",dm:"cotown.com",emp:26,ind:"Real estate",ctry:"Spain",seg:"HR · CRM Sync",st:"TRIAL",stc:"reg",note:"3 users · exact lead"},
+    {co:"Monest Capital",dm:"monestcapital.com",emp:26,ind:"Real estate",ctry:"Spain",seg:"HR · CRM Sync",st:"TRIAL",stc:"reg",note:""},
+    {co:"Master Metrics",dm:"mastermetrics.com",emp:23,ind:"IT services",ctry:"Argentina",seg:"HR · CRM Sync",st:"TRIAL",stc:"reg",note:""},
+    {co:"HPL Yamalova & Plewka",dm:"lylawyers.com",emp:21,ind:"Law practice",ctry:"UAE",seg:"SL · C1 Gulf RE",st:"TRIAL",stc:"reg",note:""},
+    {co:"WineAdvisor",dm:"wineadvisor.mx",emp:21,ind:"IT services",ctry:"Mexico",seg:"HR · CRM Sync",st:"TRIAL",stc:"reg",note:"7 users"},
+    {co:"delend",dm:"delend.finance",emp:20,ind:"Financial services",ctry:"Brazil",seg:"SL · C3 Brazil",st:"TRIAL",stc:"reg",note:""},
+    {co:"Tarken",dm:"tarken.ag",emp:110,ind:"IT services",ctry:"Brazil",seg:"HR · CRM Sync",st:"EXISTING",stc:"exist",note:"Jan'26 · 34 seats"},
+    {co:"SSilva Inmobiliaria",dm:"ssilva.cl",emp:51,ind:"Real estate",ctry:"Chile",seg:"SL · C4 LatAm",st:"EXISTING",stc:"exist",note:"May'25 · 26 seats"},
+    {co:"Kristal Clinic",dm:"kristalclinic.com",emp:50,ind:"Health care",ctry:"Turkey",seg:"SL · R1 Turkey",st:"EXISTING",stc:"exist",note:"Jun'25 · 50 seats"},
+  ];
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  document.getElementById("tbody").innerHTML=COMPANIES.map(c=>`<tr>
+    <td><div class="co">${esc(c.co)}</div><div class="dm mono">${esc(c.dm)}</div></td>
+    <td class="r num">${c.emp??"—"}</td>
+    <td>${esc(c.ind)}</td>
+    <td>${esc(c.ctry)}</td>
+    <td>${esc(c.seg)}</td>
+    <td><span class="st ${c.stc}">${esc(c.st)}${c.note?` · ${esc(c.note)}`:""}</span></td>
+  </tr>`).join("");
+
+  const NEW=COMPANIES.filter(c=>c.stc!=="exist");
+  function bars(el,pairs){
+    const max=Math.max(...pairs.map(p=>p[1]));
+    el.innerHTML=pairs.map(([l,n])=>`<div class="bar"><span class="lab">${esc(l)}</span>
+      <span class="track"><span class="fill" style="width:${Math.round(n/max*100)}%"></span></span>
+      <span class="c num">${n}</span></div>`).join("");
+  }
+  const sizeOrder=["1–20","21–50","51–100","101–200","200+"];
+  const sb=n=>n==null?"—":n<=20?"1–20":n<=50?"21–50":n<=100?"51–100":n<=200?"101–200":"200+";
+  const sizeCnt={}; NEW.forEach(c=>{const b=sb(c.emp);sizeCnt[b]=(sizeCnt[b]||0)+1});
+  bars(document.getElementById("d-size"),sizeOrder.filter(b=>sizeCnt[b]).map(b=>[b,sizeCnt[b]]));
+  const tally=(k)=>{const m={};NEW.forEach(c=>{m[c[k]]=(m[c[k]]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+  bars(document.getElementById("d-ind"),tally("ind").slice(0,6));
+  bars(document.getElementById("d-ctry"),tally("ctry").slice(0,7));
+</script>
+</body>
+</html>
